@@ -8,7 +8,8 @@ It is its own program: a Web Worker that a page talks to with text lines. It jud
 |---|---|
 | `maia3-worker.js` | The worker |
 | `maia3-5m-fp16.onnx` | The 5M model, converted to ONNX |
-| `tools/export_onnx.py` | How the model file was made |
+| `maia3-23m-fp16.onnx` | The 23M model, converted to ONNX; used with `maia3-worker.js?model=23m` |
+| `tools/export_onnx.py` | How the model files were made |
 | `NOTICE.txt` | Origin, changes and versions |
 | `LICENSE` | GNU Affero General Public License version 3 |
 

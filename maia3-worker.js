@@ -17,13 +17,27 @@
 //   position startpos moves e2e4 e7e5     (or: position fen <six fields> moves …)
 //   go searchmoves g1f3 f1c4 d1h5         -> info string policy g1f3:0.41 …
 //                                            bestmove g1f3
+//
+// Two model sizes: the 5M one unless the worker is started with `?model=23m`.
 'use strict';
 
-const MODEL = {
-  file: 'maia3-5m-fp16.onnx',
-  bytes: 10823483,
-  sha256: '4a013e05d69da7e74f102874384c41de93c761b7758cbda9368eb76d7da1af60',
+const MODELS = {
+  '5m': {
+    name: 'Maia3 5M',
+    file: 'maia3-5m-fp16.onnx',
+    bytes: 10823483,
+    sha256: '4a013e05d69da7e74f102874384c41de93c761b7758cbda9368eb76d7da1af60',
+  },
+  '23m': {
+    name: 'Maia3 23M',
+    file: 'maia3-23m-fp16.onnx',
+    bytes: 45856158,
+    sha256: '2fe46e15b0f62598cdea38fb387b88ca603870b562416c6874ec5413522fd915',
+  },
 };
+const MODEL =
+  MODELS[new URL(self.location.href).searchParams.get('model') || '5m'];
+if (!MODEL) throw new Error('no such model');
 // ONNX Runtime Web (MIT), served beside this file.
 importScripts('ort.wasm.min.js');
 ort.env.wasm.numThreads = 1;
@@ -234,7 +248,7 @@ async function command(line) {
   const words = line.split(/\s+/);
   switch (words[0]) {
     case 'uci':
-      say('id name Maia3 5M');
+      say(`id name ${MODEL.name}`);
       say('id author CSSLab, University of Toronto');
       say('option name SelfElo type spin default 1500 min 0 max 5000');
       say('option name OppoElo type spin default 1500 min 0 max 5000');

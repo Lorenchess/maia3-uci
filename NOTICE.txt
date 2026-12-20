@@ -19,9 +19,16 @@ What was changed, 2026-12-20:
       weights stored in half precision. Made by tools/export_onnx.py with the
       Maia 3 code at commit 1e13597c42d4858b7cfd7cfdae01e297263364b2.
 
+  maia3-23m-fp16.onnx  (added 2026-12-20)
+      The 23M weights (maia3-23m.pt, SHA-256
+      bce6cd1af5f0399ac7eed33fabb7a6a2ef6193662c2740f262bf93af7bfb3569,
+      huggingface.co/UofTCSSLab/Maia3-23M revision
+      51a0145a8178046f7de23119160b136672deeb2b), converted the same way.
+
   maia3-worker.js
       The board and move encoding of maia3/dataset.py and maia3/utils.py
-      rewritten in JavaScript, with a UCI interface.
+      rewritten in JavaScript, with a UCI interface and a choice of the two
+      model sizes.
 
 Complete source: https://github.com/Lorenchess/maia3-uci
 
