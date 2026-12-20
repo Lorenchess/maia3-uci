@@ -1,0 +1,31 @@
+Maia 3 UCI worker
+=================
+
+A modified distribution of Maia 3, for use in a web browser.
+
+Maia 3 is by the Maia authors (CSSLab, University of Toronto and co-authors).
+https://github.com/CSSLab/maia3
+It is licensed under the GNU Affero General Public License version 3 (the file
+LICENSE). Its authors state that the license covers the model weights.
+Maia 3 learned from games of the Lichess database (CC0).
+
+What was changed, 2026-12-20:
+
+  maia3-5m-fp16.onnx
+      The 5M weights (maia3-5m.pt, SHA-256
+      ba14208b2992d85502f5fb501934abf6aaaeb355e9f3fdf90e326911f562524f,
+      huggingface.co/UofTCSSLab/Maia3-5M revision
+      b6559de2398d7140b985f28fd2c19fb5e47ddabe) converted to ONNX, large
+      weights stored in half precision. Made by tools/export_onnx.py with the
+      Maia 3 code at commit 1e13597c42d4858b7cfd7cfdae01e297263364b2.
+
+  maia3-worker.js
+      The board and move encoding of maia3/dataset.py and maia3/utils.py
+      rewritten in JavaScript, with a UCI interface.
+
+Complete source: https://github.com/Lorenchess/maia3-uci
+
+The worker loads ONNX Runtime Web 1.31.1 (MIT license, Microsoft Corporation),
+unmodified from its published npm package onnxruntime-web.
+
+This program comes with no warranty.
