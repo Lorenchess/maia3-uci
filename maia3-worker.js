@@ -38,6 +38,25 @@ const MODELS = {
 const MODEL =
   MODELS[new URL(self.location.href).searchParams.get('model') || '5m'];
 if (!MODEL) throw new Error('no such model');
+// ONNX Runtime asks for a shared WebAssembly memory that may grow to 4 GiB.
+// WebKit on iPhone and iPad reserves the whole maximum at once and can refuse
+// it ("RangeError: Out of memory"), however small the model. So ask for at most
+// 1 GiB, far more than either model uses, and for less while that is refused.
+const NativeMemory = WebAssembly.Memory;
+WebAssembly.Memory = function Memory(descriptor) {
+  if (!descriptor || !descriptor.shared) return new NativeMemory(descriptor);
+  let maximum = Math.min(descriptor.maximum, 16384); // pages of 64 KiB
+  for (;;) {
+    try {
+      return new NativeMemory({ ...descriptor, maximum });
+    } catch (error) {
+      if (!(error instanceof RangeError) || maximum <= 4096) throw error;
+      maximum /= 2;
+    }
+  }
+};
+WebAssembly.Memory.prototype = NativeMemory.prototype;
+
 // ONNX Runtime Web (MIT), served beside this file.
 importScripts('ort.wasm.min.js');
 ort.env.wasm.numThreads = 1;

@@ -32,6 +32,13 @@ What was changed, 2026-12-20:
 
 Complete source: https://github.com/Lorenchess/maia3-uci
 
+What was changed, 2026-12-26:
+
+  maia3-worker.js
+      Caps the shared WebAssembly memory that ONNX Runtime asks for at 1 GiB,
+      and asks for less while it is refused, so that it starts on iPhone and
+      iPad. The models and their answers are unchanged.
+
 The worker loads ONNX Runtime Web 1.31.1 (MIT license, Microsoft Corporation),
 unmodified from its published npm package onnxruntime-web.
 
